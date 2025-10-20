@@ -1,0 +1,685 @@
+{
+	"info": {
+		"_postman_id": "1823fe9b-34c6-495d-88dd-bc2c3ed85645",
+		"name": "Petstore",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "43582377",
+		"_collection_link": "https://yuliatoroschina.postman.co/workspace/Yulia-Toroschina's-Workspace~2eb0e58c-1f91-4843-8e5b-3f8b13be609e/collection/43582377-1823fe9b-34c6-495d-88dd-bc2c3ed85645?action=share&source=collection_link&creator=43582377"
+	},
+	"item": [
+		{
+			"name": "Pet",
+			"item": [
+				{
+					"name": "200: Uploads an image",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "additionalMetadata",
+									"value": "image png",
+									"contentType": "image/jpeg",
+									"type": "text"
+								},
+								{
+									"key": "file",
+									"type": "file",
+									"src": "png-clipart-german-shepherd-golden-retriever-puppy-dogs-mammal-animals-thumbnail.png"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Base_URL}}/pet/{{Pet_ID}}/uploadImage",
+							"host": [
+								"{{Base_URL}}"
+							],
+							"path": [
+								"pet",
+								"{{Pet_ID}}",
+								"uploadImage"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "400: Uploads an image without Pet_ID",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "additionalMetadata",
+									"value": "image png",
+									"contentType": "image/jpeg",
+									"type": "text"
+								},
+								{
+									"key": "file",
+									"type": "file",
+									"src": "png-clipart-german-shepherd-golden-retriever-puppy-dogs-mammal-animals-thumbnail.png"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Base_URL}}/pet/uploadImage",
+							"host": [
+								"{{Base_URL}}"
+							],
+							"path": [
+								"pet",
+								"uploadImage"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200: Add a new pet",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": 1234,\r\n  \"category\": {\r\n    \"id\": 1234,\r\n    \"name\": \"dog\"\r\n  },\r\n  \"name\": \"rex\",\r\n  \"photoUrls\": [\r\n    \"string\"\r\n  ],\r\n  \"tags\": [\r\n    {\r\n      \"id\": 1234,\r\n      \"name\": \"shephard\"\r\n    }\r\n  ],\r\n  \"status\": \"available\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Base_URL}}/pet",
+							"host": [
+								"{{Base_URL}}"
+							],
+							"path": [
+								"pet"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "400: Add a new pet invalid data type \"name\"",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": 1234,\r\n  \"category\": {\r\n    \"id\": 1234,\r\n    \"name\": 0\r\n  },\r\n  \"name\": \"rex\",\r\n  \"photoUrls\": [\r\n    \"string\"\r\n  ],\r\n  \"tags\": [\r\n    {\r\n      \"id\": 1234,\r\n      \"name\": \"shephard\"\r\n    }\r\n  ],\r\n  \"status\": \"available\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Base_URL}}/pet",
+							"host": [
+								"{{Base_URL}}"
+							],
+							"path": [
+								"pet"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "400: Add a new pet without body",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Base_URL}}/pet",
+							"host": [
+								"{{Base_URL}}"
+							],
+							"path": [
+								"pet"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200: Update a pet",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": 1234,\r\n  \"category\": {\r\n    \"id\": 1234,\r\n    \"name\": \"dog\"\r\n  },\r\n  \"name\": \"sharik\",\r\n  \"photoUrls\": [\r\n    \"string\"\r\n  ],\r\n  \"tags\": [\r\n    {\r\n      \"id\": 1234,\r\n      \"name\": \"shephard\"\r\n    }\r\n  ],\r\n  \"status\": \"sold\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Base_URL}}/pet",
+							"host": [
+								"{{Base_URL}}"
+							],
+							"path": [
+								"pet"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "400: Update a pet without body",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Base_URL}}/pet",
+							"host": [
+								"{{Base_URL}}"
+							],
+							"path": [
+								"pet"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200: Finds Pets by Status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Base_URL}}/pet/findByStatus?status=available&status=pending&status=sold",
+							"host": [
+								"{{Base_URL}}"
+							],
+							"path": [
+								"pet",
+								"findByStatus"
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "available"
+								},
+								{
+									"key": "status",
+									"value": "pending"
+								},
+								{
+									"key": "status",
+									"value": "sold"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200: Find a pet by id",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Base_URL}}/pet/{{Pet_ID}}",
+							"host": [
+								"{{Base_URL}}"
+							],
+							"path": [
+								"pet",
+								"{{Pet_ID}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200: Updates a pet in store with from data",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "name",
+									"value": "rex",
+									"type": "text"
+								},
+								{
+									"key": "status",
+									"value": "sold",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Base_URL}}/pet/{{Pet_ID}}",
+							"host": [
+								"{{Base_URL}}"
+							],
+							"path": [
+								"pet",
+								"{{Pet_ID}}"
+							],
+							"query": [
+								{
+									"key": "",
+									"value": null,
+									"disabled": true
+								},
+								{
+									"key": "",
+									"value": null,
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200: Deletes a pet",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "api_key",
+								"value": "special-key",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{Base_URL}}/pet/{{Pet_ID}}",
+							"host": [
+								"{{Base_URL}}"
+							],
+							"path": [
+								"pet",
+								"{{Pet_ID}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Store",
+			"item": [
+				{
+					"name": "200: Reurns pet inventories by status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Base_URL}}/store/inventory",
+							"host": [
+								"{{Base_URL}}"
+							],
+							"path": [
+								"store",
+								"inventory"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200: Place an order for a pet",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": 123,\r\n  \"petId\": 12,\r\n  \"quantity\": 1,\r\n  \"shipDate\": \"2025-09-14T11:47:53.747Z\",\r\n  \"status\": \"placed\",\r\n  \"complete\": true\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Base_URL}}/store/order",
+							"host": [
+								"{{Base_URL}}"
+							],
+							"path": [
+								"store",
+								"order"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200: Find purchase order by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Base_URL}}/store/order/{{Order_ID}}",
+							"host": [
+								"{{Base_URL}}"
+							],
+							"path": [
+								"store",
+								"order",
+								"{{Order_ID}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200: Delete purchase order by ID",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{Base_URL}}/store/order/{{Order_ID}}",
+							"host": [
+								"{{Base_URL}}"
+							],
+							"path": [
+								"store",
+								"order",
+								"{{Order_ID}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "User",
+			"item": [
+				{
+					"name": "200: Creates list of users with given input array",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "[\r\n    {\r\n        \"id\": 1111,\r\n        \"username\": \"{{username}}\",\r\n        \"firstName\": \"John\",\r\n        \"lastName\": \"Doe\",\r\n        \"email\": \"John@mail.com\",\r\n        \"password\": \"12345\",\r\n        \"phone\": \"+123456789\",\r\n        \"userStatus\": 0\r\n    },\r\n    {\r\n        \"id\": 2222,\r\n        \"username\": \"{{username}}2\",\r\n        \"firstName\": \"John2\",\r\n        \"lastName\": \"Doe2\",\r\n        \"email\": \"John2@mail.com\",\r\n        \"password\": \"12345\",\r\n        \"phone\": \"+123456789\",\r\n        \"userStatus\": 0\r\n    },\r\n    {\r\n        \"id\": 3333,\r\n        \"username\": \"{{username}}3\",\r\n        \"firstName\": \"John3\",\r\n        \"lastName\": \"Doe3\",\r\n        \"email\": \"John3@mail.com\",\r\n        \"password\": \"12345\",\r\n        \"phone\": \"+123456789\",\r\n        \"userStatus\": 0\r\n    }\r\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Base_URL}}/user/createWithList",
+							"host": [
+								"{{Base_URL}}"
+							],
+							"path": [
+								"user",
+								"createWithList"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200: Get user by user name",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{Base_URL}}/user/{{username}}",
+							"host": [
+								"{{Base_URL}}"
+							],
+							"path": [
+								"user",
+								"{{username}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200: Updared user",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": 3333,\n  \"username\": \"{{username}}3\",\n  \"firstName\": \"John34\",\n  \"lastName\": \"Doe34\",\n  \"email\": \"John34mail.com\",\n  \"password\": \"12345\",\n  \"phone\": \"+123456789\",\n  \"userStatus\": 0\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Base_URL}}/user/{{username}}3",
+							"host": [
+								"{{Base_URL}}"
+							],
+							"path": [
+								"user",
+								"{{username}}3"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200: Delete user",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{Base_URL}}/user/{{username}}",
+							"host": [
+								"{{Base_URL}}"
+							],
+							"path": [
+								"user",
+								"{{username}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200: Logs into the system",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Base_URL}}/user/login?username={{username}}&password=12345",
+							"host": [
+								"{{Base_URL}}"
+							],
+							"path": [
+								"user",
+								"login"
+							],
+							"query": [
+								{
+									"key": "username",
+									"value": "{{username}}"
+								},
+								{
+									"key": "password",
+									"value": "12345"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200: Logs out current logged in user session",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Base_URL}}/user/logout",
+							"host": [
+								"{{Base_URL}}"
+							],
+							"path": [
+								"user",
+								"logout"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200: Creates list of users with given input array",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "[\r\n    {\r\n        \"id\": 1111,\r\n        \"username\": \"{{username}}\",\r\n        \"firstName\": \"John\",\r\n        \"lastName\": \"Doe\",\r\n        \"email\": \"John@mail.com\",\r\n        \"password\": \"12345\",\r\n        \"phone\": \"+123456789\",\r\n        \"userStatus\": 0\r\n    },\r\n    {\r\n        \"id\": 2222,\r\n        \"username\": \"{{username}}2\",\r\n        \"firstName\": \"John2\",\r\n        \"lastName\": \"Doe2\",\r\n        \"email\": \"John2@mail.com\",\r\n        \"password\": \"12345\",\r\n        \"phone\": \"+123456789\",\r\n        \"userStatus\": 0\r\n    },\r\n    {\r\n        \"id\": 3333,\r\n        \"username\": \"{{username}}3\",\r\n        \"firstName\": \"John3\",\r\n        \"lastName\": \"Doe3\",\r\n        \"email\": \"John3@mail.com\",\r\n        \"password\": \"12345\",\r\n        \"phone\": \"+123456789\",\r\n        \"userStatus\": 0\r\n    }\r\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Base_URL}}/user/createWithArray",
+							"host": [
+								"{{Base_URL}}"
+							],
+							"path": [
+								"user",
+								"createWithArray"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200: Create user",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": 1111,\r\n  \"username\": \"{{username}}\",\r\n  \"firstName\": \"John\",\r\n  \"lastName\": \"Doe\",\r\n  \"email\": \"John@mail.com\",\r\n  \"password\": \"12345\",\r\n  \"phone\": \"+123456789\",\r\n  \"userStatus\": 0\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Base_URL}}/user",
+							"host": [
+								"{{Base_URL}}"
+							],
+							"path": [
+								"user"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "Base_URL",
+			"value": ""
+		},
+		{
+			"key": "Pet_ID",
+			"value": ""
+		},
+		{
+			"key": "Order_ID",
+			"value": ""
+		},
+		{
+			"key": "username",
+			"value": ""
+		}
+	]
+}
